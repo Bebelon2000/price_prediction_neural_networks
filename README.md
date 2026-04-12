@@ -38,7 +38,7 @@ Model Summary (MLP):
 - Output (Dense): 10 units (510 params)
 ``` 
 
-###2. LSTM Model (Sequence Optimized)
+##2. LSTM Model (Sequence Optimized)
 * **Complexity:** 281,322 trainable parameters (significantly higher capacity for temporal patterns).
 
 * **Architecture:** A 256-unit LSTM layer followed by a specialized Dense block (32 -> 64) to refine the temporal features.
@@ -53,7 +53,7 @@ Model Summary (LSTM):
 - Output (Dense): 10 units (650 params)
 ```
 
-##🔮 Sample Predictions (Next 5 Days)
+## 🔮 Sample Predictions (Next 5 Days)
 Based on the latest logs, here are the model outputs for the USD/EUR and USD/JPY exchange rates:
 
 | Day | MLP Prediction (Price) | LSTM Prediction (Price) |
@@ -65,12 +65,12 @@ Based on the latest logs, here are the model outputs for the USD/EUR and USD/JPY
 | **Day +5** | 1.1320 / 124.84 | **1.1483 / 129.29** |
 
 
-##🛠️ Technical Implementation
+## 🛠️ Technical Implementation
 * **Framework:** TensorFlow/Keras, Pandas, and Scikit-learn.
 * **Multi-Step Forecasting:** The model outputs 10 values ($5 \text{ days} \times 2 \text{ currency pairs}$) simultaneously.
 * **Data Scaling:** Features are normalized using MinMaxScaler. Predictions are converted back to real-world currency values via inverse scaling.
 
-##📈 Performance Benchmarking
+## 📈 Performance Benchmarking
 The models were evaluated using Mean Squared Error (MSE) and Mean Absolute Error (MAE).
 
 | Model | Loss Function | Training Insight |
@@ -78,7 +78,7 @@ The models were evaluated using Mean Squared Error (MSE) and Mean Absolute Error
 | **MLP** | MSE | Faster convergence but more sensitive to market noise. |
 | **LSTM** | Huber Loss | Better stability and generalization across economic cycles. |
 
-##📁 Repository Structure
+## 📁 Repository Structure
 ├── dados_macro/        # Raw macroeconomic CSVs (Jan 2010 - Present)
 ├── checkpoints/        # Saved model weights (.h5)
 ├── pre_processing/     # Merged datasets and scaling objects (.pkl)
