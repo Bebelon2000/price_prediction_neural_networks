@@ -22,40 +22,18 @@ The input vector includes 7 primary features derived from the following macroeco
 
 ---
 
-## 🧠 Model Architectures
+## 🤖 Neural Network Architecture & Performance
+This section details the internal structure and performance of the implemented models. Both networks were trained on a dataset of **4,472 samples** covering 15 years of market data.
 
-### 1. LSTM (Long Short-Term Memory)
-State-of-the-art for sequence modeling, designed to remember long-term dependencies in volatile financial markets.
-* **Input Shape:** 3D Tensor $(Samples, 30, 7)$.
-* **Architecture:** 256 LSTM units, followed by dense layers with Dropout for regularization.
-* **Optimization:** Adam optimizer paired with **Huber Loss** to minimize the impact of market outliers.
+### 1. MLP / Backpropagation Model
+* **Complexity:** 67,860 trainable parameters.
+* **Architecture:** 3 Dense layers with decreasing dimensionality (200 -> 100 -> 50) and Dropout layers (0.15 and 0.07) to prevent overfitting on market noise.
+* **Input:** Flattened 210-feature vector (30 days × 7 features).
 
-### 2. MLP (Backpropagation)
-A dense feed-forward network used as a baseline to evaluate performance without temporal memory.
-* **Layers:** 3 Hidden Layers (200, 100, 50 neurons).
-* **Regularization:** Strategic use of **Dropout** (15% and 7%) to combat overfitting.
-
----
-
-## 🛠️ Technical Implementation
-* **Framework:** TensorFlow/Keras, Pandas, and Scikit-learn.
-* **Multi-Step Forecasting:** The model outputs 10 values ($5 \text{ days} \times 2 \text{ currency pairs}$) simultaneously.
-* **Data Scaling:** Features are normalized using `MinMaxScaler`. Predictions are converted back to real-world currency values via inverse scaling.
-
-## 📈 Performance Results
-The models were evaluated using **Mean Squared Error (MSE)** and **Mean Absolute Error (MAE)** to ensure accuracy across different market conditions.
-
-| Model | Loss Function | Training Insight |
-| :--- | :--- | :--- |
-| **MLP** | MSE | Faster convergence but more sensitive to market noise. |
-| **LSTM** | Huber Loss | Better stability and generalization across economic cycles. |
-
-## 📁 Repository Structure
 ```text
-├── dados_macro/        # Raw macroeconomic CSVs (Jan 2010 - Present)
-├── checkpoints/        # Saved model weights (.h5)
-├── pre_processing/     # Merged datasets and scaling objects (.pkl)
-├── scripts/
-│   ├── modelo_BP.py    # MLP / Backpropagation implementation
-│   └── modelo_LSTM.py  # LSTM architecture and future forecasting
-└── results/            # Performance plots (Loss & MAE)
+Model Summary (MLP):
+- Layer 1 (Dense): 200 units (42,200 params)
+- Layer 2 (Dense): 100 units (20,100 params)
+- Layer 3 (Dense): 50 units (5,050 params)
+- Output (Dense): 10 units (510 params)
+
