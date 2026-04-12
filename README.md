@@ -88,10 +88,3 @@ The models were evaluated using Mean Squared Error (MSE) and Mean Absolute Error
 │   ├── modelo_BP.py    # MLP / Backpropagation implementation
 │   └── modelo_LSTM.py  # LSTM architecture and future forecasting
 └── results/            # Performance plots (Loss & MAE)
-
-
-
-
-
-
-
