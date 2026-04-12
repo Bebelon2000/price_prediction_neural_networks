@@ -79,6 +79,8 @@ The models were evaluated using Mean Squared Error (MSE) and Mean Absolute Error
 | **LSTM** | Huber Loss | Better stability and generalization across economic cycles. |
 
 ## 📁 Repository Structure
+
+```text
 ├── dados_macro/        # Raw macroeconomic CSVs (Jan 2010 - Present)
 ├── checkpoints/        # Saved model weights (.h5)
 ├── pre_processing/     # Merged datasets and scaling objects (.pkl)
