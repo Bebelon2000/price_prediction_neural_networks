@@ -38,7 +38,7 @@ Model Summary (MLP):
 - Output (Dense): 10 units (510 params)
 ``` 
 
-##2. LSTM Model (Sequence Optimized)
+### 2. LSTM Model (Sequence Optimized)
 * **Complexity:** 281,322 trainable parameters (significantly higher capacity for temporal patterns).
 
 * **Architecture:** A 256-unit LSTM layer followed by a specialized Dense block (32 -> 64) to refine the temporal features.
